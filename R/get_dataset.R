@@ -5,8 +5,12 @@
 #'
 #' @param dataset_name Name of the dataset as found on the
 #' [NHS Open Data platform](https://www.opendata.nhs.scot) (character).
+#' @param resource_contains (optional) A character string containing a [regular expression](https://www.geeksforgeeks.org/dsa/write-regular-expressions/)
+#'  to be matched against available resource names.
 #' @param max_resources (optional) The maximum number of resources to return
 #' (integer). If not set, all resources are returned.
+#' @param confirm_latest (optional) If TRUE, the most recently created
+#' resources will be returned (applicable for a subset of datasets only).
 #' @inheritParams get_resource
 #'
 #' @seealso [get_resource()] for downloading a single resource from a dataset.
@@ -20,7 +24,9 @@
 #' }
 get_dataset <- function(
   dataset_name,
+  resource_contains = NULL,
   max_resources = NULL,
+  confirm_latest = FALSE,
   rows = NULL,
   row_filters = NULL,
   col_select = NULL,
@@ -43,12 +49,62 @@ get_dataset <- function(
   }
 
   # define list of resource IDs to get
-  all_ids <- purrr::map_chr(content$result$resources, ~ .x$id)
+  if (is.null(resource_contains) && is.null(confirm_latest)) {
+    all_ids <- purrr::map_chr(content$result$resources, ~ .x$id)
+  }
+
+  if (!is.null(resource_contains) || !is.null(confirm_latest)) {
+    # this is needed for adding context based on correct res index
+    unfilt_id_data <- list_resources(dataset_contains = dataset_name)
+    unfilt_id_data$index <- 1:nrow(unfilt_id_data)
+    all_id_data <- list_resources(
+      dataset_contains = dataset_name,
+      resource_contains = resource_contains
+    )
+    all_ids <- all_id_data$resource_id
+  }
+
+  if (is.null(all_ids)) {
+    cli::cli_warn(
+      "No resources found for {.arg resource_contains} = {.val {resource_contains}}. Returning an empty tibble."
+    )
+  }
 
   n_res <- length(all_ids)
+  n_res_selected <- min(n_res, max_resources)
   res_index <- 1L:min(n_res, max_resources)
+  #  this is needed for adding context based on correct res index
+  selected_index <- unfilt_id_data[
+    unfilt_id_data$resource_id %in% all_ids,
+  ]$index |>
+    head(n_res_selected)
 
   selection_ids <- all_ids[res_index]
+
+  # confirm selected ids are latest resources
+  if (confirm_latest) {
+    # find most recent date_created dates
+    most_recent_date_created <- dplyr::slice_max(
+      all_id_data,
+      created_date,
+      n = n_res_selected
+    )
+
+    # get the first n rows of the resources, this will be the same that appears
+    # on the top on the open data platform
+    all_id_data_first_row <- dplyr::slice_head(all_id_data, n = n_res_selected)
+
+    # If the n resources at the top as appearing on the open data platform match the most
+    # recent date created, return it. Otherwise, error
+    if (
+      !setequal(
+        all_id_data_first_row$resource_id,
+        most_recent_date_created$resource_id
+      )
+    ) {
+      cli::cli_abort("The most recent resource ids could not be identified")
+    }
+  }
 
   # get all resources
   all_data <- purrr::map(
@@ -113,13 +169,16 @@ get_dataset <- function(
       list(
         data = all_data,
         id = selection_ids,
-        name = purrr::map_chr(content$result$resources[res_index], ~ .x$name),
+        name = purrr::map_chr(
+          content$result$resources[selected_index],
+          ~ .x$name
+        ),
         created_date = purrr::map_chr(
-          content$result$resources[res_index],
+          content$result$resources[selected_index],
           ~ .x$created
         ),
         modified_date = purrr::map_chr(
-          content$result$resources[res_index],
+          content$result$resources[selected_index],
           ~ .x$last_modified
         )
       ),
