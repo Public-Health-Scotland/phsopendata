@@ -87,7 +87,9 @@ get_resource <- function(
   } else {
     # if there is no row limit set
     # set limit to CKAN max
-    if (is.null(query$limit)) query$limit <- 99999L
+    if (is.null(query$limit)) {
+      query$limit <- 99999L
+    }
 
     # remove null values from query
     query <- purrr::compact(query)
