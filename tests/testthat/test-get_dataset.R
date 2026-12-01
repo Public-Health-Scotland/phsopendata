@@ -119,5 +119,9 @@ test_that("get_dataset() rejects invalid dataset_name", {
     class = "rlang_error"
   )
   expect_error(get_dataset(1), "number of length 1", class = "rlang_error")
-  expect_error(get_dataset(NA_character_), "missing value", class = "rlang_error")
+  expect_error(
+    get_dataset(NA_character_),
+    "missing value",
+    class = "rlang_error"
+  )
 })

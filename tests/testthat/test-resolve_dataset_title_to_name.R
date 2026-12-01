@@ -4,7 +4,7 @@
 
 mock_catalogue <- function(...) {
   tibble::tribble(
-    ~dataset_name, ~dataset_title,
+    ~dataset_name , ~dataset_title ,
     ...
   )
 }
@@ -44,8 +44,10 @@ test_that("resolve_dataset_title_to_name() passes name-like input through unchan
 # A unique exact title match is case-insensitive and produces a warning
 test_that("resolve_dataset_title_to_name() resolves a unique exact title match", {
   catalogue <- mock_catalogue(
-    "gp-practice-populations", "GP Practice Populations",
-    "cancelled-operations", "Cancelled Operations"
+    "gp-practice-populations",
+    "GP Practice Populations",
+    "cancelled-operations",
+    "Cancelled Operations"
   )
 
   testthat::local_mocked_bindings(
@@ -64,9 +66,12 @@ test_that("resolve_dataset_title_to_name() resolves a unique exact title match",
 # Identical ambiguous titles tie as the closest suggestions
 test_that("identical ambiguous titles list both closest candidates", {
   catalogue <- mock_catalogue(
-    "hospital-admissions-monthly", "Hospital Admissions",
-    "hospital-admissions-quarterly", "Hospital Admissions",
-    "hospital-codes", "Hospital Codes"
+    "hospital-admissions-monthly",
+    "Hospital Admissions",
+    "hospital-admissions-quarterly",
+    "Hospital Admissions",
+    "hospital-codes",
+    "Hospital Codes"
   )
 
   testthat::local_mocked_bindings(
@@ -94,9 +99,12 @@ test_that("identical ambiguous titles list both closest candidates", {
 # A near-miss title returns the closest matching dataset as a suggestion
 test_that("resolve_dataset_title_to_name() suggests a close title", {
   catalogue <- mock_catalogue(
-    "gp-practice-populations", "GP Practice Populations",
-    "cancelled-operations", "Cancelled Operations",
-    "standard-populations", "Standard Populations"
+    "gp-practice-populations",
+    "GP Practice Populations",
+    "cancelled-operations",
+    "Cancelled Operations",
+    "standard-populations",
+    "Standard Populations"
   )
 
   testthat::local_mocked_bindings(
@@ -121,8 +129,10 @@ test_that("resolve_dataset_title_to_name() suggests a close title", {
 # Titles with no close match return an error rather than a suggestion
 test_that("resolve_dataset_title_to_name() reports when no title is close", {
   catalogue <- mock_catalogue(
-    "gp-practice-populations", "GP Practice Populations",
-    "cancelled-operations", "Cancelled Operations"
+    "gp-practice-populations",
+    "GP Practice Populations",
+    "cancelled-operations",
+    "Cancelled Operations"
   )
 
   testthat::local_mocked_bindings(
@@ -147,7 +157,8 @@ test_that("resolve_dataset_title_to_name() reports when no title is close", {
 # Surrounding white space is trimmed before resolving names and titles
 test_that("resolve_dataset_title_to_name() trims surrounding whitespace", {
   catalogue <- mock_catalogue(
-    "gp-practice-populations", "GP Practice Populations"
+    "gp-practice-populations",
+    "GP Practice Populations"
   )
 
   testthat::local_mocked_bindings(
