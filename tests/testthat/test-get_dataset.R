@@ -89,7 +89,6 @@ test_that("Warns when having to coerce types", {
 })
 
 test_that("get_dataset works with resource_contains", {
-
   data <- get_dataset(
     "geography-codes-and-labels",
     resource_contains = "country"
@@ -100,7 +99,6 @@ test_that("get_dataset works with resource_contains", {
 })
 
 test_that("warns when resource_contains filters return empty", {
-
   # Explicit empty case to assert warning + empty tibble
   expect_warning(
     data_none <- get_dataset(

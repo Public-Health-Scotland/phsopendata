@@ -57,7 +57,10 @@ get_dataset <- function(
     # this is needed for adding context based on correct res index
     unfilt_id_data <- list_resources(dataset_contains = dataset_name)
     unfilt_id_data$index <- 1:nrow(unfilt_id_data)
-    all_id_data <- list_resources(dataset_contains = dataset_name, resource_contains = resource_contains)
+    all_id_data <- list_resources(
+      dataset_contains = dataset_name,
+      resource_contains = resource_contains
+    )
     all_ids <- all_id_data$resource_id
   }
 
@@ -71,14 +74,21 @@ get_dataset <- function(
   n_res_selected <- min(n_res, max_resources)
   res_index <- 1L:min(n_res, max_resources)
   #  this is needed for adding context based on correct res index
-  selected_index <- unfilt_id_data[unfilt_id_data$resource_id %in% all_ids,]$index |> head(n_res_selected)
+  selected_index <- unfilt_id_data[
+    unfilt_id_data$resource_id %in% all_ids,
+  ]$index |>
+    head(n_res_selected)
 
   selection_ids <- all_ids[res_index]
 
   # confirm selected ids are latest resources
   if (confirm_latest) {
     # find most recent date_created dates
-    most_recent_date_created <- dplyr::slice_max(all_id_data, created_date, n = n_res_selected)
+    most_recent_date_created <- dplyr::slice_max(
+      all_id_data,
+      created_date,
+      n = n_res_selected
+    )
 
     # get the first n rows of the resources, this will be the same that appears
     # on the top on the open data platform
@@ -86,7 +96,11 @@ get_dataset <- function(
 
     # If the n resources at the top as appearing on the open data platform match the most
     # recent date created, return it. Otherwise, error
-    if (!setequal(all_id_data_first_row$resource_id, most_recent_date_created$resource_id)
+    if (
+      !setequal(
+        all_id_data_first_row$resource_id,
+        most_recent_date_created$resource_id
+      )
     ) {
       cli::cli_abort("The most recent resource ids could not be identified")
     }
@@ -155,7 +169,10 @@ get_dataset <- function(
       list(
         data = all_data,
         id = selection_ids,
-        name = purrr::map_chr(content$result$resources[selected_index], ~ .x$name),
+        name = purrr::map_chr(
+          content$result$resources[selected_index],
+          ~ .x$name
+        ),
         created_date = purrr::map_chr(
           content$result$resources[selected_index],
           ~ .x$created
