@@ -95,7 +95,9 @@ get_dataset <- function(
   inconsistencies <- vector(length = length(types) - 1L, mode = "list")
 
   for (i in seq_along(types)) {
-    if (i == length(types)) break
+    if (i == length(types)) {
+      break
+    }
 
     this_types <- types[[i]]
     next_types <- types[[i + 1L]]

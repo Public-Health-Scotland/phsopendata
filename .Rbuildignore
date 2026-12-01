@@ -11,3 +11,4 @@
 ^CRAN-SUBMISSION$
 ^revdep$
 ^dev$
+^air\.toml$
