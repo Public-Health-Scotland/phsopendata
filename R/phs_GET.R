@@ -52,6 +52,8 @@ phs_GET <- function(
   # detect/handle errors
   error_check(content, call = call)
 
-  if (verbose) cat("GET request successful.\n")
+  if (verbose) {
+    cat("GET request successful.\n")
+  }
   return(content)
 }
