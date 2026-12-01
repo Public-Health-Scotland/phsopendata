@@ -41,11 +41,13 @@ resolve_resource_title_to_id <- function(res_id) {
     return(res_id)
   }
   # if input looks like a resource ID, return unchanged for check_res_id()
-  if (grepl(
-    "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-    res_id,
-    ignore.case = TRUE # unlike check_res_id(), accepts uppercase letters
-  )) {
+  if (
+    grepl(
+      "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      res_id,
+      ignore.case = TRUE # unlike check_res_id(), accepts uppercase letters
+    )
+  ) {
     return(res_id)
   }
   # extract the results
@@ -100,11 +102,12 @@ resolve_resource_title_to_id <- function(res_id) {
   possible_index <- rep(FALSE, nrow(resources))
 
   for (word in words) {
-    possible_index <- possible_index | grepl(
-      tolower(word),
-      tolower(resources$resource_name),
-      fixed = TRUE
-    )
+    possible_index <- possible_index |
+      grepl(
+        tolower(word),
+        tolower(resources$resource_name),
+        fixed = TRUE
+      )
   }
 
   possible_matches <- resources[possible_index, , drop = FALSE]
