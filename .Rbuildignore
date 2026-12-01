@@ -10,4 +10,5 @@
 ^LICENSE\.md$
 ^CRAN-SUBMISSION$
 ^revdep$
+^dev$
 ^air\.toml$
