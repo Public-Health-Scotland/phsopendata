@@ -43,11 +43,7 @@ resolve_dataset_title_to_name <- function(dataset_name) {
   }
 
   # extract the results
-  datasets <- dplyr::distinct(
-    list_resources_query(),
-    .data$dataset_name,
-    .data$dataset_title
-  )
+  datasets <- unique(list_resources_query()[c("dataset_name", "dataset_title")])
 
   # check input for an exact match with all_titles (case insensitive)
   exact_index <- tolower(datasets$dataset_title) == tolower(dataset_name)

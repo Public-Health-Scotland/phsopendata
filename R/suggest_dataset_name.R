@@ -14,11 +14,7 @@ suggest_dataset_name <- function(
     )
   }
 
-  datasets <- dplyr::distinct(
-    list_resources_query(),
-    .data$dataset_name,
-    .data$dataset_title
-  )
+  datasets <- unique(list_resources_query()[c("dataset_name", "dataset_title")])
 
   looking_for_name <- !is.null(name)
   looking_for_text <- if (looking_for_name) "name" else "title"
