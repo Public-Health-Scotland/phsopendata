@@ -14,7 +14,7 @@
 #' interface for exploring the PHS Open Data platform. It returns both
 #' datasets and their associated resources in a single tibble, and
 #' supports filtering by dataset titles or resource names.
-#' 
+#'
 #' @return A tibble.
 #' @export
 #'
@@ -25,7 +25,7 @@
 #' @seealso [list_resources()]
 list_datasets <- function() {
   # Get the list of dataset names from CKAN
-  content <- get_package_list() 
+  content <- get_package_list()
 
   data_sets <- tibble::tibble(name = unlist(content$result))
 

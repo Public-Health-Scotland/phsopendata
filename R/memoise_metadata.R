@@ -1,5 +1,5 @@
 #' Helper to set memoise options centrally
-#' 
+#'
 #' @keywords internal
 #' @noRd
 memoise_metadata <- function(fun) {
