@@ -115,7 +115,7 @@ list_resources <- function(
   validate_regex(resource_contains, "resource_contains")
   validate_regex(dataset_contains, "dataset_contains")
 
-  data_tibble <- list_resources_query()
+  data_tibble <- dplyr::select(list_resources_query(), !"created")
 
   build_and_anywhere_regex <- function(query) {
     # Split on one-or-more whitespace
@@ -173,10 +173,10 @@ list_resources <- function(
   return(data_tibble)
 }
 
-
-list_resources_query <- function() {
+#' @importFrom memoise memoise
+list_resources_query <- memoise(function() {
   # query for the API call
-  query <- list(q = "*:*", rows = 3200)
+  query <- list(q = "*:*", rows = 10000)
 
   # API call
   content <- phs_GET(action = "package_search", query = query)
@@ -213,7 +213,7 @@ list_resources_query <- function() {
           format = "%FT%X",
           tz = "UTC"
         ),
-        created_date = as.POSIXct(
+        created = as.POSIXct(
           purrr::map_chr(
             resources,
             ~ purrr::pluck(.x, "created", .default = NA_character_)
@@ -225,7 +225,5 @@ list_resources_query <- function() {
     }
   )
 
-  data_tibble <- purrr::list_rbind(datasets_list)
-
-  return(data_tibble)
-}
+  purrr::list_rbind(datasets_list)
+})
