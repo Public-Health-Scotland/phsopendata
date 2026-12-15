@@ -173,8 +173,8 @@ list_resources <- function(
   return(data_tibble)
 }
 
-#' @importFrom memoise memoise
-list_resources_query <- memoise(function() {
+#' @include memoise_metadata.R
+list_resources_query <- memoise_metadata(function() {
   # query for the API call
   query <- list(q = "*:*", rows = 10000)
 

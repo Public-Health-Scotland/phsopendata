@@ -2,7 +2,8 @@
 #'
 #' @keywords internal
 #' @noRd
-get_package_list <- memoise(function() {
+#' @include memoise_metadata.R
+get_package_list <- memoise_metadata(function() {
   phs_GET(
     action = "package_list",
     query = list()
