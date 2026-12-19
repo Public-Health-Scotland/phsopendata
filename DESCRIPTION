@@ -68,5 +68,6 @@ Collate:
     'phs_GET.R'
     'request_url.R'
     'resolve_dataset_title_to_name.R'
+    'resolve_resource_title_to_id.R'
     'suggest_dataset_name.R'
     'use_dump_check.R'
