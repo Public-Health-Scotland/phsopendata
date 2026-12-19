@@ -94,6 +94,24 @@ test_that("Warns when having to coerce types", {
   expect_type(coerced_data[["PracticeListSize"]], "character")
 })
 
+test_that("get_dataset works with resource_contains", {
+  data <- get_dataset(
+    "geography-codes-and-labels",
+    resource_contains = "country"
+  )
+
+  expect_s3_class(data, "tbl_df")
+  expect_identical(nrow(data), 1L)
+})
+
+test_that("warns when resource_contains filters return empty", {
+  # Explicit empty case to assert warning + empty tibble
+  expect_warning(
+    data_none <- get_dataset(
+      "geography-codes-and-labels",
+      resource_contains = "___no_such_resource___"
+    ),
+    regexp = "No resources found"
 test_that("get_dataset resolves an exact dataset title and warns", {
   expect_warning(
     data <- get_dataset(
