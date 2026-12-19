@@ -14,11 +14,7 @@
 #' get_dataset_additional_info("gp-practice-populations")
 #' }
 get_dataset_additional_info <- function(dataset_name) {
-  # define query
-
-  query <- list(id = dataset_name)
-  # fetch the data
-  content <- phs_GET("package_show", query)
+  content <- get_package_show(dataset_name)
 
   # get the amount of resources
   amount_of_resources <- length(content$result$resources)

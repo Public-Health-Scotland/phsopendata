@@ -6,7 +6,6 @@
 #'
 #' @section Lifecycle:
 #'
-#'
 #' `r lifecycle::badge("superseded")`
 #'
 #' `list_datasets()` has been superseded by `list_resources()`.
@@ -15,7 +14,6 @@
 #' interface for exploring the PHS Open Data platform. It returns both
 #' datasets and their associated resources in a single tibble, and
 #' supports filtering by dataset titles or resource names.
-
 #'
 #' @return A tibble.
 #' @export
@@ -26,8 +24,8 @@
 #' }
 #' @seealso [list_resources()]
 list_datasets <- function() {
-  # fetch the data
-  content <- phs_GET("package_list", "")
+  # Get the list of dataset names from CKAN
+  content <- get_package_list()
 
   data_sets <- tibble::tibble(name = unlist(content$result))
 
