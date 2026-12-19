@@ -1,6 +1,6 @@
 Package: phsopendata
 Title: Extract from the Scottish Health and Social Care Open Data Platform
-Version: 1.1.1
+Version: 1.1.1.9000
 Authors@R: c(
     person("Public Health Scotland", , , "phs.datascience@phs.scot", role = "cph"),
     person("Csilla", "Scharle", , "csilla.scharle2@phs.scot", role = c("cre", "aut")),
@@ -20,10 +20,12 @@ BugReports: https://github.com/Public-Health-Scotland/phsopendata/issues
 Depends:
     R (>= 4.1.0)
 Imports:
+    cachem,
     cli (>= 3.2.0),
     dplyr (>= 1.0.0),
     httr (>= 1.0.0),
     lifecycle,
+    memoise,
     purrr (>= 1.0.0),
     readr (>= 1.0.0),
     rlang (>= 1.0.0),
@@ -37,8 +39,34 @@ Suggests:
     testthat (>= 3.0.0),
     xml2
 Config/roxygen2/markdown: TRUE
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-GB
 LazyData: true
+Collate: 
+    'add_context.R'
+    'check_dataset_name.R'
+    'check_res_id.R'
+    'dump_download.R'
+    'error_check.R'
+    'get_dataset.R'
+    'get_dataset_additional_info.R'
+    'get_latest_resource.R'
+    'get_latest_resource_id.R'
+    'memoise_metadata.R'
+    'get_package_list.R'
+    'get_package_show.R'
+    'get_resource.R'
+    'get_resource_show.R'
+    'get_resource_sql.R'
+    'list_datasets.R'
+    'list_resources.R'
+    'parse_col_select.R'
+    'parse_error.R'
+    'parse_row_filters.R'
+    'phs_GET.R'
+    'request_url.R'
+    'resolve_dataset_title_to_name.R'
+    'suggest_dataset_name.R'
+    'use_dump_check.R'

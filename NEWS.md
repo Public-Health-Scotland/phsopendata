@@ -1,8 +1,11 @@
 # phsopendata (development version)
+
 - get_resource() can now resolve a unique, exact resource title to its resource ID, with case-insensitive matching and a warning. (#81)
+- `get_dataset()` can now resolve a human-readable dataset title to its dataset name, with a warning. (#80)
 
 # phsopendata 1.1.1
-- No user-facing changes. Updated url-s and examples now not run on CRAN.
+
+- No user-facing changes. Updated URLs and examples now not run on CRAN.
 
 # phsopendata 1.1.0 (2026-06-05)
 
