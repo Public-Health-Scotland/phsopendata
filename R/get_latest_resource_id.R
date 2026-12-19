@@ -18,9 +18,7 @@
 #' @keywords internal
 #' @noRd
 get_latest_resource_id <- function(dataset_name, call = rlang::caller_env()) {
-  # send the api request
-  query <- list(id = dataset_name)
-  content <- phs_GET("package_show", query)
+  content <- get_package_show(dataset_name)
 
   # add the id, created date and last_modified to a data.frame
   id <- vector("character")

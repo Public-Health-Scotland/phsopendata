@@ -134,10 +134,7 @@ get_resource <- function(
 
   if (include_context) {
     # Get resource context if required
-    context_content <- phs_GET(
-      action = "resource_show",
-      query = paste0("id=", res_id)
-    )
+    context_content <- get_resource_show(res_id)
 
     res_id <- context_content$result$id
     res_name <- context_content$result$name
