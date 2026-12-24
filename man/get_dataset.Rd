@@ -6,7 +6,9 @@
 \usage{
 get_dataset(
   dataset_name,
+  resource_contains = NULL,
   max_resources = NULL,
+  confirm_latest = FALSE,
   rows = NULL,
   row_filters = NULL,
   col_select = NULL,
@@ -17,8 +19,14 @@ get_dataset(
 \item{dataset_name}{Name of the dataset as found on the
 \href{https://www.opendata.nhs.scot}{NHS Open Data platform} (character).}
 
+\item{resource_contains}{(optional) A character string containing a \href{https://www.geeksforgeeks.org/dsa/write-regular-expressions/}{regular expression}
+to be matched against available resource names.}
+
 \item{max_resources}{(optional) The maximum number of resources to return
 (integer). If not set, all resources are returned.}
+
+\item{confirm_latest}{(optional) If TRUE, the most recently created
+resources will be returned (applicable for a subset of datasets only).}
 
 \item{rows}{(optional) Maximum number of rows to return (integer).}
 
